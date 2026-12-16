@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wielka wyprawa • Gra drużynowa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e42;background:radial-gradient(#dedcd046 1.3px,transparent 1.5px) 0 0/14px 14px,#f9f6ec;font:17px "Segoe UI",sans-serif}button,input,a{font:inherit;color:inherit;border:0;border-radius:14px;min-height:50px}button,a{background:white;cursor:pointer;font-weight:750;padding:10px 18px;touch-action:manipulation;box-shadow:0 3px 0 #17394a25;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}button:active{translate:0 2px;box-shadow:none}button:hover,a:hover{filter:brightness(.96)}:focus-visible{outline:4px solid #e89819}input{width:100%;border:2px solid #e2e6e5;padding:8px 13px;background:#fffeFA;min-width:0;font-weight:550}input:focus{border-color:#008070;outline:none}svg{width:23px;height:23px;flex-shrink:0;vertical-align:middle}h1,h2,h3,p{margin:0}h1,h2,h3,.heavy{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-weight:900;letter-spacing:-.035em}h2{font-size:clamp(23px,2vw,32px)}small,.sub{color:#506677;font-size:15px;font-weight:600}.row,header,.split,.brand,.actions{display:flex;align-items:center;gap:12px}.split,header{justify-content:space-between}.actions{justify-content:center;flex-wrap:wrap}header{margin:auto;min-height:80px}header,main{width:min(94%,1320px);margin:auto}.brand{font-size:clamp(24px,2.4vw,36px)}.brand svg{width:54px;height:54px;filter:drop-shadow(0 3px 0 #0002)}.green,.selected{background:#007566;color:white;box-shadow:0 4px 0 #004e4a}.gold{background:#ffcb47;color:#152e43;box-shadow:0 4px 0 #ce841f}.plain{background:transparent;box-shadow:none;padding:7px}.square{padding:10px;width:51px;flex-shrink:0}.tag{font-size:13px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:15px 0 24px}.scene{position:relative;overflow:hidden;padding:0;isolation:isolate;aspect-ratio:2.12;border-radius:23px;color:white;box-shadow:0 5px 0 #152c4020;background:#142e42;justify-content:flex-start;align-items:flex-end;text-align:left}.scene.selected{outline:4px solid #008372;outline-offset:3px}.scene canvas,.scene:after{width:100%;height:100%;position:absolute;inset:0;z-index:-2}.scene:after{content:"";z-index:-1;background:linear-gradient(transparent 35%,#051d32dc)}.scene .heavy{padding:0 6% 5%;font-size:clamp(21px,2.1vw,34px);text-shadow:0 2px 6px #0007}.check{position:absolute;right:14px;top:14px;background:#08182255;border:2px solid #fff9;border-radius:100%;width:32px;height:32px;display:grid;place-items:center}.selected .check{background:#00a087;border-color:white}.layout{display:grid;grid-template-columns:1.75fr 1fr;gap:20px}.panel,dialog{background:#fff;border:1px solid #dfe4de;border-radius:24px;padding:clamp(16px,1.65vw,26px);box-shadow:0 5px 0 #152c4010,0 8px 24px #152c4007}.step{background:#deefe6;color:#006658;font:800 19px "Segoe UI";height:36px;width:36px;display:inline-grid;place-items:center;border-radius:12px}.count{background:#eef1ef;padding:4px;border-radius:15px;gap:4px}.count button{min-height:44px;width:48px;box-shadow:none;padding:6px}.count button:not(.green){background:transparent}.team{display:grid;grid-template-columns:54px 1fr 1.65fr;gap:10px;align-items:center;margin-top:12px}.badge{display:inline-grid;place-items:center;background:var(--c);color:white;border-radius:17px;box-shadow:inset 0 -5px #0002, inset 0 3px #fff3;width:52px;height:52px;padding:0;flex-shrink:0}.badge svg{width:65%;height:65%}.team.tag{margin-top:16px;color:#516776;font-size:12px}.hint{margin-top:12px;line-height:1.45}.play{width:100%;min-height:66px;font-size:24px;margin-top:18px}.reward{margin:15px 0 6px}.progress{height:9px;background:#e4eeea;border-radius:8px;margin:8px 0;overflow:hidden}.progress div{height:100%;background:#059987}.fresh{margin-top:15px;border-top:1px dashed #cfdcd7;padding-top:12px}.fresh button{min-height:42px;font-size:15px;color:#076959}#setup{padding:10px 0 32px}.err{color:#a12729;font-weight:700;margin-top:8px}dialog{border:none;width:min(92vw,780px);color:inherit;text-align:center;padding:clamp(22px,3vw,46px);max-height:94dvh}dialog::backdrop{background:#061a30ae;backdrop-filter:blur(6px)}dialog h2{font-size:clamp(26px,3vw,44px);margin-bottom:15px}dialog p{line-height:1.45;margin:12px 0 20px}dialog .actions{margin-top:15px}dialog button{background:#edf1f2}dialog .green{background:#007566}dialog .gold{background:#ffcb47}#game{width:97%;max-width:1800px;margin:auto}.arena{display:grid;grid-template-columns:minmax(0,1fr) clamp(265px,23vw,370px);gap:16px}.map{overflow:hidden;position:relative;border-radius:26px;background:#163447;box-shadow:0 5px 0 #132c4440;user-select:none;isolation:isolate}.map canvas,.layer{position:absolute;inset:0;width:100%;height:100%}.map canvas{z-index:-1}.map{height:clamp(465px,calc(100dvh - 190px),60vw)}.pawn,.spot{position:absolute;translate:-50% -50%;touch-action:none}.spot{width:7.7%;height:14%;background:transparent;box-shadow:none;padding:0;min-height:0;border-radius:50%}.spot.target{border:4px solid #fff866;animation:pulse 1s infinite alternate;box-shadow:0 0 18px 6px gold}.pawn{width:5.7%;min-height:0;height:auto;aspect-ratio:1;border:3px solid white;box-shadow:0 5px #0006,inset 0 -5px #0002;border-radius:50%;transition:left .2s,top .2s;pointer-events:none}.pawn.active{z-index:5;pointer-events:auto;animation:pulse .8s infinite alternate;cursor:grab}.pawn.active:before{content:"";position:absolute;bottom:115%;border:11px solid transparent;border-top:15px solid #ffdc53;filter:drop-shadow(0 2px 2px #0006)}@keyframes pulse{to{scale:1.12;box-shadow:0 0 0 6px #ffdb4a88,0 0 25px gold}}.spark{position:absolute;background:#fffbd2;box-shadow:0 0 9px 3px #ffed8e;border-radius:100%;width:4px;height:4px;animation:float 4s infinite ease-in-out;pointer-events:none}@keyframes float{0%,100%{opacity:0}50%{opacity:.9;translate:9px -24px}}
+.side{text-align:center;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:10px;padding:16px;overflow-wrap:anywhere}.side h2{line-height:1.1}.side .play{margin:0;min-height:57px;font-size:21px}.side .sub{font-size:16px}.queue{display:flex;gap:12px;margin:15px auto 0}.slot{background:white;border:2px solid #e6e4dc;padding:9px;min-width:0;flex:1;border-radius:18px;gap:9px}.slot.active{background:#fff3c7;border-color:#db9817}.slot div{min-width:0}.slot b,.slot small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slot .badge{height:45px;width:45px}.die{width:84px;height:84px;margin:18px;position:relative;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-20deg);transition:transform 1.1s cubic-bezier(.15,.64,.22,1)}.face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);padding:10px;place-items:center;background:linear-gradient(140deg,#fff,#e2e6eb);border-radius:15px;box-shadow:inset 0 0 0 2px #ccd4da,inset 0 -6px #142c420d}.dot{background:#172f46;width:15px;height:15px;border-radius:50%}.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0;perspective:1200px}.card{position:relative;min-height:0;aspect-ratio:1.22;padding:0;transform-style:preserve-3d;transition:transform .55s;box-shadow:none}.card span{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;backface-visibility:hidden;background:repeating-linear-gradient(45deg,#ffffff06 0 3px,transparent 3px 12px),radial-gradient(circle,#146778,#102847);box-shadow:inset 0 0 0 5px #11374e,inset 0 0 0 7px #ffda84,0 5px #061832}.card svg{width:58%;height:auto}.card span:last-child{transform:rotateY(180deg);background:var(--cat);color:white;font-size:22px}.card.flip{transform:rotateY(180deg)}.prompt{font-size:clamp(24px,2.6vw,40px);font-weight:750;line-height:1.24}.timer{font-size:54px;font-weight:900;font-variant-numeric:tabular-nums}.out button{font-size:21px;min-height:60px;flex:1}.red{color:#a82a39;background:#ffebeb}.pill{display:inline-block;padding:8px 16px;border-radius:50px;color:white;font-weight:800}.podium{display:flex;align-items:flex-end;justify-content:center;gap:7px;margin:22px auto 0}.podium div{width:31%;overflow-wrap:anywhere}.podium strong{display:block;background:linear-gradient(#ffdb60,#ffb935);margin-top:8px;padding:8px;border-radius:16px 16px 0 0;font-size:32px}table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:9px;border-bottom:1px solid #dee5e2;overflow-wrap:anywhere}#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}[hidden]{display:none!important}
+@media(max-width:1050px){.layout{grid-template-columns:1.45fr 1fr}.team{grid-template-columns:49px 1fr 1.4fr;gap:6px}.count button{width:40px}.arena{gap:9px}.queue{gap:5px}.slot{font-size:15px;padding:6px}.slot small{font-size:13px}.pawn{min-width:40px}.side{gap:6px}.themes{gap:14px}.scene{aspect-ratio:1.8}.panel{padding:14px}}
+@media(max-width:880px){.layout,.arena{grid-template-columns:1fr}.map{height:64vw;min-height:340px}.side{display:grid;grid-template-columns:1fr 1fr}.side .die{scale:.75;margin:auto}.queue{flex-wrap:wrap}.slot{min-width:145px}.brand{font-size:22px}.brand svg{width:41px}.row,header{gap:6px}.scene .heavy{font-size:18px}.tag{font-size:11px}.themes{gap:10px}.scene{aspect-ratio:1.35}.card{aspect-ratio:.86}.card span:last-child{font-size:15px}.deck{gap:8px}header button{padding:6px}.side .play{margin-top:4px}}
+@media(max-width:600px){header{flex-wrap:wrap;padding:8px 0}.brand{width:100%}.team{grid-template-columns:50px 1fr}.team input:last-child{grid-column:2}.team.tag{display:none}.scene .heavy{font-size:15px}.scene{aspect-ratio:.85}.split{flex-wrap:wrap}.pawn{min-width:26px}.side h2{font-size:20px}.slot{min-width:120px}.deck{grid-template-columns:repeat(2,1fr)}.card{aspect-ratio:1.25}td,th{padding:4px;font-size:13px}}
+</style>
+<body><header><div class="brand heavy" id="brand"></div><div class="row" id="tools"></div></header>
+<main id="setup"></main><section id="game" hidden></section><dialog id="modal"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), modal=$('modal'),setup=$('setup'),game=$('game');
+const paths={
+sound:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 4q8 8 0 16',
+mute:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6',
+full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3v.2',
+check:'M4 12l5 5L20 6',arrow:'M3 12h17m-7-7 7 7-7 7',reset:'M4 11a8 8 0 1 1 2 7M4 4v7h7',
+video:'M2 5h20v14H2z M10 9l5 3-5 3z',home:'M3 11l9-8 9 8v10H3z M10 21v-7h4v7',
+star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
+bolt:'M14 2L4 14h7l-1 8 10-13h-7z',heart:'M12 21C-8 8 7-3 12 7 17-3 32 8 12 21Z',
+crown:'M3 6l5 5 4-8 4 8 5-5-2 11H5z M6 21h12',gem:'M2 9l5-6h10l5 6-10 12z M2 9h20M12 3L8 9l4 12 4-12z',
+moon:'M20 16A10 10 0 0 1 8 3a10 10 0 1 0 12 13Z',sun:'M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',leaf:'M3 21L17 7M6 17Q0 6 21 3q0 21-15 14Z'};
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+const compass='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#11354b" stroke="#f6b731" stroke-width="6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#ffd774" stroke-width="5" stroke-dasharray="2 7.16"/><path fill="#fff1bc" d="M50 15L57 43 85 50 57 57 50 85 43 57 15 50 43 43Z"/><g transform="rotate(32 50 50)"><path fill="#ff7047" d="M50 5L64 50H36Z"/><path fill="#ffbe30" d="M50 95L64 50H36Z"/></g><circle cx="50" cy="50" r="7" fill="#12364a" stroke="white" stroke-width="3"/></svg>';
+$('brand').innerHTML=compass+'Wielka wyprawa';
+const categories=['Wiedza','Ruch','TUS','Plastyka'],colors=['#2561b9','#b64413','#007567','#8041b2'];
+const bank=`30 Która planeta jest najbliżej Słońca?|Merkury.
+30 Jak nazywa się naturalny satelita Ziemi?|Księżyc.
+45 Co powoduje, że po dniu przychodzi noc?|Obrót Ziemi wokół własnej osi.
+30 Którą planetę nazywamy Czerwoną Planetą?|Mars.
+30 Co jest gwiazdą – Słońce, Ziemia czy Wenus?|Słońce.
+45 Wymień trzy rzeczy potrzebne roślinie do wzrostu.|Np. woda, światło i składniki mineralne.
+30 Który ssak potrafi aktywnie latać?|Nietoperz.
+30 Ile nóg mają razem dwa pająki?|16.
+45 Ułóż etapy życia motyla po kolei – poczwarka, jajo, motyl, gąsienica.|Jajo, gąsienica, poczwarka, motyl.
+30 Jak nazywa się młoda żaba, która pływa i ma ogon?|Kijanka.
+30 Dlaczego delfin musi wypływać na powierzchnię?|Oddycha powietrzem za pomocą płuc.
+45 Podaj dwa zwierzęta, które wykluwają się z jaj, a nie są ptakami.|Np. żółw i krokodyl.
+30 Jakie drzewo można rozpoznać po żołędziach?|Dąb.
+30 Co pszczoła przenosi z kwiatu na kwiat, pomagając roślinom wydać owoce?|Pyłek.
+45 Podaj przykład łańcucha pokarmowego z rośliną i dwoma zwierzętami.|Np. trawa → zając → lis.
+30 Co mierzymy termometrem?|Temperaturę.
+30 Jak nazywa się zmiana lodu w wodę?|Topnienie.
+45 Dlaczego na zimnej szklance pojawiają się kropelki po zewnętrznej stronie?|Para wodna z powietrza się skrapla.
+30 Co zauważysz najpierw podczas odległej burzy – błysk czy grzmot?|Błysk. Światło dociera szybciej.
+30 Który kierunek świata jest przeciwny do zachodu?|Wschód.
+30 Nad jakim morzem leży Polska?|Nad Bałtykiem.
+45 Wymień dwa państwa graniczące z Polską.|Np. Czechy i Niemcy.
+30 Jaka rzeka przepływa i przez Kraków, i przez Warszawę?|Wisła.
+30 Na jakim kontynencie leży Egipt w przeważającej części?|W Afryce.
+45 Co nie pasuje do reszty i dlaczego – Łódź, Gdańsk, Tatry, Poznań?|Tatry to góry, pozostałe nazwy oznaczają miasta.
+30 Ile to pół godziny i jeszcze kwadrans?|45 minut.
+45 Masz 20 zł. Kupujesz 3 zeszyty po 4 zł. Ile zostanie?|8 zł.
+30 Jakie dwie liczby będą dalej – 3, 6, 12, 24? Za każdym razem podwajaj.|48 i 96.
+45 W pudełku są 4 pary rękawiczek. Wyjmujesz 3 sztuki. Ile sztuk zostaje?|5.
+30 W wyścigu wyprzedzasz osobę na drugim miejscu. Które miejsce zajmujesz?|Drugie.
+45 Tata ma 4 córki. Wszystkie mają jednego wspólnego brata. Ile dzieci ma tata?|5.
+30 Jakie dwie cyfry zamienisz miejscami w liczbie 372, aby uzyskać największą możliwą liczbę jednym ruchem?|3 i 7, co daje 732.
+45 Kury i koty mają razem 10 nóg. Są 3 zwierzęta. Ile jest kotów?|2 koty i 1 kura.
+30 Ile boków mają razem trójkąt i sześciokąt?|9.
+45 Kwadrat ma bok długości 5 cm. Ile centymetrów wstążki potrzeba na jego obwód?|20 cm.
+30 Dzisiaj jest środa. Jaki dzień będzie za 9 dni?|Piątek.
+45 Film zaczął się o 15.40 i trwał 35 minut. O której się skończył?|O 16.15.
+30 Co ma zęby, nie je i porządkuje włosy?|Grzebień.
+30 Im więcej z niej wybierasz ziemi, tym jest większa. Co to?|Dziura.
+30 Mam tarczę i wskazówki, ale niczego nie pokazuję palcem. Czym jestem?|Zegarem.
+45 Powiedz słowo „kajak” od końca. Co zauważasz?|Brzmi tak samo.
+30 Zmień pierwszą literę słowa „kot”, aby powstała nazwa podróży samolotem.|Lot.
+45 Podaj trzy wyrazy zaczynające się na sylabę „ma”.|Np. mama, mapa, malina.
+30 Jak brzmi liczba mnoga słów „oko” i „ucho” u człowieka?|Oczy i uszy.
+45 Ułóż z liter A, M, P, A nazwę czegoś, co pomaga znaleźć drogę.|Mapa.
+30 Jakim jednym słowem nazwiesz marchew, burak i ogórek?|Warzywa.
+45 W worku są tylko czerwone i zielone kulki. Ile trzeba wyjąć bez patrzenia, żeby mieć na pewno dwie tego samego koloru?|3.
+45 Na półce stoją książki. Zielona jest na lewo od żółtej, a niebieska na prawo od żółtej. Która jest w środku?|Żółta.
+30 Masz 12 klocków. Rozdzielasz je po równo na 3 wieże. Ile klocków ma każda?|4.
+45 Wymień wszystkie pory roku, zaczynając od tej, która następuje po lecie.|Jesień, zima, wiosna, lato.
+#
+30 Maszeruj w miejscu przez 12 kroków. Co trzeci krok zaznacz klaśnięciem.
+30 Stań jak flaming na 5 sekund na każdej nodze. Możesz oprzeć dłoń o krzesło.
+45 Pokaż bez słów, jak małe nasionko rośnie, kwitnie i kołysze się na wietrze.
+30 Udawaj robota. Porusz kolejno dłońmi, łokciami i ramionami, a potem zastygnij.
+30 Wystukaj na kolanach rytm „dwa szybko, jeden wolno”. Powtórz cztery razy.
+45 Prowadź wyobrażoną orkiestrę. Pokaż muzykom, kiedy grać cicho, głośno i kiedy skończyć.
+30 Dotknij prawą dłonią lewego kolana i odwrotnie. Zrób 8 takich dotknięć.
+30 Pokaż miną i ruchem dłoni kota, który się budzi i myje pyszczek.
+45 Poprowadź zabawę w lustro. Wykonaj 5 powolnych gestów, które klasa powtórzy.
+30 Unieś pięty i powoli je opuść 6 razy. Jeśli chcesz, zrób to na siedząco.
+30 Narysuj łokciem w powietrzu koło, trójkąt i kwadrat.
+45 W miejscu pokaż chód pingwina, słonia i skradającego się lisa.
+30 Naśladuj grę na gitarze, a po chwili zamień ją na perkusję.
+30 Zrób z dłoni lornetkę. Wypatrz wyspę, pomachaj i pokaż kierunek rejsu.
+45 Ułóż krótki taniec z trzech ruchów bez przemieszczania się. Powtórz go dwa razy.
+30 Pokaż, jak mógłby poruszać się astronauta w stanie nieważkości. Stopy zostają na podłodze.
+30 Usiądź prosto i wiosłuj w wyobrażonej łódce przez 10 pociągnięć.
+45 Udawaj, że lepisz bałwana. Pokaż trzy kule, nos i zakładanie czapki.
+30 Zrób dłońmi trzepoczącego motyla. Niech usiądzie na każdym z twoich ramion.
+30 Przenieś ciężar ciała z jednej stopy na drugą 8 razy jak wahadło zegara.
+45 Zagraj bramkarza w zwolnionym tempie. Złap trzy niewidzialne piłki bez skakania.
+30 Pokaż za pomocą samych palców, jak pająk wspina się po nitce.
+30 Klaśnij raz, dotknij ramion i pokaż kciuki w górę. Powtórz 3 razy.
+45 Pokaż przygotowanie pizzy od wyrabiania ciasta po dodanie sera. Bez słów!
+30 Stań jak posąg superbohatera. Zmień pozę na hasło nauczyciela „zmiana” dwa razy.
+30 Zamień dłonie w wycieraczki samochodu. Pokaż mżawkę, ulewę i koniec deszczu.
+45 Pokazuj ruchem ciała pogodę. Klasa zgaduje, kiedy jest wiatr, mróz i upał.
+30 Naprzemiennie wysuwaj pięty przed siebie, po 5 razy na każdą nogę.
+30 Bez słów pokaż, że niesiesz bardzo ciężką torbę, a potem lekkie piórko.
+45 Wymyśl powitanie załogi statku z czterech gestów bez dotykania innych.
+30 Udawaj, że pompujesz balon. Pokaż rękami, jak rośnie i nagle ucieka.
+30 Zrób 5 powolnych kółek ramionami w tył, trzymając dłonie na barkach.
+45 Przeprowadź niewidzialnego pieska przez trzy sztuczki, używając tylko gestów.
+30 W powietrzu napisz dłonią swoje imię tak duże, jak pozwala miejsce.
+30 Udawaj, że łowisz rybę. Zarzuć wędkę, zwiń żyłkę i pokaż wielkość ryby.
+45 Zostań zegarem. Pokaż rękami godzinę dwunastą, trzecią i szóstą.
+30 Zrób 4 płytkie przysiady lub na siedząco wyprostuj po kolei nogi 4 razy.
+30 Zagraj mima uwięzionego w przezroczystym pudełku. Pokaż jego cztery ściany.
+45 Pokaż trzy czynności wykonywane rano. Klasa próbuje odgadnąć każdą z nich.
+30 Poruszaj palcami jak pianista. Zacznij bardzo wolno i stopniowo przyspieszaj.
+30 Dotknij kolejno kciukiem każdego palca obu dłoni, a potem wróć w odwrotnej kolejności.
+45 W miejscu pokaż wyprawę przez lepkie błoto, wysoką trawę i płytką wodę.
+30 Udawaj spokojne drzewo. Trzymaj stopy jak korzenie i poruszaj gałęziami na boki.
+30 Wykonaj 6 kroków w miejscu, unosząc naprzemiennie rękę przeciwną do nogi.
+45 Pokaż, jak malujesz niewidzialnym pędzlem płot, mały kwiatek i ogromną tęczę.
+30 Na siedząco wystukaj stopami rytm „lewa, prawa, prawa”. Powtórz 4 razy.
+30 Udawaj żółwia. Powoli schowaj głowę między uniesionymi ramionami i wyjrzyj 3 razy.
+45 Wymyśl ruch do każdego słowa „słońce, deszcz, śnieg”. Niech nauczyciel wywoła je w różnej kolejności.
+30 Pokaż dłonią falę, która przechodzi od palców jednej ręki do drugiej przez ramiona.
+45 Zostań rzeźbiarzem własnej postaci. Pokaż kolejno trzy figury o nazwach „odwaga”, „sen” i „zwycięstwo”.
+#
+45 Nowa osoba stoi obok waszej gry. Przywitaj ją i zaproponuj jej konkretną rolę.
+60 Dwie osoby chcą użyć ostatniego zielonego pisaka. Zaproponuj dwa sprawiedliwe rozwiązania.
+45 Kolega przegrał i mówi „Jestem beznadziejny”. Co możesz mu odpowiedzieć?
+45 Powiedz komuś z klasy coś miłego o jego wysiłku. Podaj konkretny przykład.
+60 Poproś nauczyciela, żeby opowiedział o ulubionej zabawie. Powtórz własnymi słowami, co usłyszysz.
+45 Ktoś namawia cię do zabawy, na którą nie masz ochoty. Odmów życzliwie i zaproponuj inny pomysł.
+45 Przypadkiem potrącasz czyjąś budowlę z klocków. Przeproś i zaproponuj naprawę.
+60 Jedni chcą grać w szachy, inni rysować. Ustal plan na 20 minut, który uwzględni obie grupy.
+45 Pokaż samą twarzą zaskoczenie i rozczarowanie. Powiedz, po czym można je odróżnić.
+45 Ktoś przerywa ci w połowie zdania. Poproś spokojnie o możliwość dokończenia.
+60 Koleżanka siedzi sama. Zapytaj, czego potrzebuje, i pokaż, jak przyjmiesz odpowiedź „Chcę pobyć sama”.
+45 Poproś o pożyczenie nożyczek. Co powiesz, gdy usłyszysz „Jeszcze ich używam”?
+45 Wyobraź sobie, że bardzo się złościsz. Nazwij dwa sposoby, by się uspokoić bez krzywdzenia innych.
+60 Zapytaj kogoś o wymarzoną wycieczkę. Zadaj drugie pytanie nawiązujące do odpowiedzi.
+45 Ktoś śmieje się z czyjegoś rysunku. Zareaguj tak, żeby wesprzeć autora.
+45 Twoja drużyna wygrała. Pogratuluj rywalom i podziękuj im za wspólną grę.
+60 Dwie osoby opowiadają o kłótni jednocześnie. Jako mediator ustal, jak ich wysłuchasz.
+45 Sala jest dla ciebie za głośna. Powiedz, co czujesz i o co prosisz, bez obwiniania innych.
+45 Ktoś nazywa cię przezwiskiem, którego nie lubisz. Powiedz wyraźnie, jak chcesz, żeby się do ciebie zwracano.
+60 Odegraj obie strony rozmowy, w której jedna osoba prosi o pomoc w zadaniu, a druga daje wskazówkę.
+45 Zauważasz, że ktoś zgubił piórnik. Zaproponuj konkretną pomoc i zapytaj, gdzie już szukał.
+45 Powiedz, co może czuć dziecko przed pierwszym występem. Wymień dwa różne uczucia.
+60 Wymyślcie z klasą gest oznaczający „potrzebuję przerwy”. Wyjaśnij, kiedy można go użyć.
+45 Nie rozumiesz zasad gry. Poproś o wyjaśnienie i podaj przykład pytania o szczegół.
+45 Podziękuj osobie, która posprzątała po zajęciach. Powiedz, co dzięki niej stało się łatwiejsze.
+60 Jesteś kapitanem. Rozdziel zadania przy robieniu plakatu między osobę lubiącą pisać, rysować i wycinać.
+45 Ktoś przypadkiem nadepnął ci na but i przeprasza. Odpowiedz spokojnie i powiedz, czy coś cię boli.
+45 Zamień zdanie „Ty zawsze wszystko psujesz!” na spokojną prośbę dotyczącą rozsypanych puzzli.
+60 Zaproponuj sposób wyboru pierwszego gracza. Wyjaśnij, jak zadbasz o kolejność w następnych rundach.
+45 Przyjaciel chce się przytulić, a ty wolisz tego nie robić. Powiedz o tym i zaproponuj inny gest.
+45 Ktoś przyznaje, że boi się ciemności. Co powiesz, żeby poczuł się zrozumiany?
+60 Pokaż dwie wersje słuchania – osobę rozproszoną i uważną. Nazwij dwie różnice.
+45 Widzisz, że ktoś pomylił kolejkę. Przypomnij zasadę, zakładając, że to przypadek.
+45 Podaj dwa sposoby okazania radości z sukcesu innej osoby bez używania słów.
+60 Wymyśl trzy zasady rozmowy dla drużyny, w której każdy chce być słyszany.
+45 Znajdujesz cudzą kartkę z prywatną wiadomością. Jak zadbasz o prywatność właściciela?
+45 Obiecano ci wspólną grę, ale kolega zmienił plany. Wyraź zawód i zapytaj o inny termin.
+60 Opowiedz z dwóch punktów widzenia o sytuacji, w której jedna osoba otwiera okno, a drugiej jest zimno.
+45 Poproś dorosłego o pomoc, gdy widzisz powtarzające się dokuczanie. Powiedz, co i gdzie się dzieje.
+45 Twoja propozycja nazwy drużyny przegrała w głosowaniu. Odpowiedz tak, by dalej dobrze współpracować.
+60 Nauczyciel mówi „Dzisiaj miałem trudny dzień”. Zadaj pytanie, wysłuchaj i zaoferuj wsparcie.
+45 Wymyśl zdanie, które doda odwagi komuś, kto pierwszy raz próbuje trudnej łamigłówki.
+45 Pomyliły ci się imiona dwóch osób. Popraw pomyłkę i zapytaj, jak dobrze zapamiętać imię.
+60 Chcesz dołączyć do grupy, która już buduje zamek. Zapytaj o plan i zaproponuj, co możesz dobudować.
+45 Ktoś pokazuje ci pracę i prosi o radę. Powiedz, co ci się podoba, i delikatnie zaproponuj jedną zmianę.
+45 W kolejce do gry ktoś prosi o przepuszczenie. Jak zapytasz o powód i uwzględnisz zdanie pozostałych?
+60 Wymyśl krótką rozmowę, w której dwie osoby odkrywają wspólne hobby mimo różnych ulubionych zajęć.
+45 Koleżanka chce opowiedzieć ci sekret o kimś innym. Jak zatrzymasz plotkę?
+45 Powiedz dwie rzeczy, które możesz zrobić, gdy popełnisz błąd podczas pracy w grupie.
+60 Wyobraź sobie, że drużyna kończy wyprawę. Wygłoś krótkie podziękowanie za współpracę i wspomnij jeden trudny moment.
+#
+90 Narysuj stworzenie z głową sowy, ciałem ryby i ogonem lisa. Nadaj mu imię.
+60 Zaprojektuj odznakę drużyny z inicjałem, symbolem odwagi i dwoma kolorami.
+90 Złóż kartkę na pół. Przy zgięciu narysuj pół serca, wytnij i rozłóż.
+120 Zrób papierowy samolot. Zagnij górne rogi do środkowej linii, złóż całość na pół i odegnij skrzydła. Ozdób je.
+90 Narysuj komiks w dwóch okienkach. W pierwszym jajko pęka, w drugim pokaż niespodziankę.
+60 Zamień trzy narysowane kółka w trzy różne przedmioty.
+90 Zwiń pasek papieru w obręcz i trzymaj końce razem. Narysuj na niej wzór królewskiej bransolety.
+120 Złóż prostokąt w harmonijkę. Narysuj ludzika z rękami do bocznych krawędzi. Wytnij go, zostawiając połączone dłonie, i rozłóż łańcuch.
+60 Narysuj mapę małej wyspy. Zaznacz palmę, ścieżkę i skarb.
+90 Zaprojektuj dom dla ślimaka z oknem, drzwiami i czymś do zabawy.
+60 Jedną ciągłą linią narysuj kota. Na końcu dodaj wąsy innym kolorem.
+90 Wytnij papierowy liść i ozdób go siecią kolorowych żyłek.
+120 Złóż kartkę na pół od góry. Zagnij rogi do środka, a dolne paski do góry po obu stronach. Rozchyl papierowy kapelusz.
+60 Narysuj swoje imię tak, aby jedna litera zamieniła się w zwierzę.
+90 Wymyśl pojazd do jazdy po tęczy. Zaznacz miejsce kierowcy i sposób napędzania.
+60 Narysuj trzy buźki, zmieniając wyłącznie położenie brwi. Jakie mają humory?
+90 Złóż kwadrat po przekątnej. Zagnij dwa rogi w dół jak uszy i dorysuj pyszczek psa.
+120 Zrób wachlarz z kartki złożonej w harmonijkę. Ściśnij jeden koniec, a na drugim narysuj kolorowe kropki.
+60 Zaprojektuj flagę odkrywców z trzema pasami i jednym niezwykłym znakiem.
+90 Narysuj portret warzywnego króla. Użyj co najmniej czterech różnych warzyw.
+60 Zamień narysowaną cyfrę 8 w postać gotową na zimę.
+90 Wytnij z papieru długi prostokąt i zaprojektuj zakładkę do książki o smokach.
+120 Złóż kartkę dwa razy na pół. Wytnij małe trójkąty na zgięciach, rozłóż i pokoloruj powstałą śnieżynkę.
+60 Narysuj tort dla kosmity. Zamiast świeczek użyj czegoś z kosmosu.
+90 Wymyśl znak drogowy dla latających dywanów. Pokaż klasie, co oznacza.
+60 Użyj wyłącznie trójkątów, żeby narysować górski krajobraz.
+90 Narysuj podwodny ogród z trzema roślinami, jakich nikt jeszcze nie widział.
+120 Odrysuj dłoń na papierze. Zamień palce w pióra egzotycznego ptaka i ozdób każde inaczej.
+60 Narysuj błyskawicę i zamień ją w logo drużyny sportowej.
+90 Złóż kartkę jak kartkę urodzinową. Na okładce narysuj prezent, a wewnątrz jego zawartość.
+90 Wytnij z kartki spiralę, zaczynając od brzegu koła. Na końcu dorysuj oczy węża.
+60 Narysuj niewidzialnego człowieka. Pokaż go za pomocą samych ubrań i dodatków.
+90 Stwórz projekt plecaka podróżnika. Narysuj trzy kieszenie i pokaż, co się w nich mieści.
+120 Złóż papier na pół i wytnij przy zgięciu połowę motyla. Rozłóż go i ozdób oba skrzydła takim samym wzorem.
+60 Narysuj kosmiczną konstelację z siedmiu kropek połączonych kreskami. Nazwij ją.
+90 Narysuj robota, który pomaga sprzątać świetlicę. Dodaj mu dwa specjalne narzędzia.
+60 Zapełnij mały kwadrat wzorem z kropek i kresek, który mógłby zdobić skarpetki.
+90 Zaprojektuj pocztówkę z przyszłości. Dodaj widok miasta i narysuj własny znaczek.
+120 Wytnij trzy kółka różnej wielkości. Ułóż z nich zwierzę na kartce i dorysuj brakujące części.
+60 Narysuj drzewo, na którym zamiast owoców rosną zabawki.
+90 Podziel kartkę kreską. Po jednej stronie narysuj dzień, po drugiej noc w tym samym miejscu.
+60 Wymyśl i narysuj monetę dla piratów. Dodaj wartość i symbol wyspy.
+90 Złóż wąski pasek papieru w zygzak. Na każdym widocznym polu narysuj inny symbol pogody.
+120 Wytnij prostokąt, złóż go jak namiot i postaw na stole. Ozdób obie strony jako domek leśnych skrzatów.
+60 Narysuj filiżankę, z której zamiast pary wylatują nuty. Dodaj wzór na spodku.
+90 Zamień kleks narysowany flamastrem w potworka o trzech oczach i wyjątkowej fryzurze.
+60 Narysuj tajne drzwi ukryte w pniu drzewa. Zaprojektuj do nich nietypowy klucz.
+90 Zaprojektuj okładkę książki o przygodach zagubionej skarpetki. Dodaj krótki tytuł.
+120 Narysuj dużą rybę, wytnij ją i potnij na pięć części. Ułóż z nich z powrotem całą rybę.
+90 Narysuj puchar dla najlepszych współpracowników. Wpleć w jego kształt dwie połączone dłonie.`.split('\n#\n').flatMap((group,c)=>group.split('\n').map((line,i)=>{
+ const [q,a]=line.split('|');return {id:c*50+i,c,s:parseInt(q),q:q.slice(q.indexOf(' ')+1),a}
+}));
+
+
+// Współrzędne węzłów na planszy 1200 × 750
+const fork=n=>n>=11&&n<=14;
+function pos(n,b=0){
+ let row=n<=8?0:n<=16?1:2;
+ let x=row===0?90+n*127:row===1?1106-(n-9)*143:105+(n-17)*142;
+ return [x, [634,380,137][row]+Math.sin(n*1.6)*23+(fork(n)?(b?73:-73):0)]
+}
+function paint(canvas,t,board=false){
+ const w=1200,h=board?750:570,C=canvas.getContext('2d');
+ canvas.width=w;canvas.height=h;
+ let seed=341+t;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),r=(a,b)=>a+rand()*(b-a);
+ function gradient(a,b,y=0,z=h){let g=C.createLinearGradient(0,y,0,z);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+ function fill(color){C.fillStyle=color;C.fill()}
+ function rect(x,y,a,b,c){C.fillStyle=c;C.fillRect(x,y,a,b)}
+ function oval(x,y,a,b,c,rot=0){C.beginPath();C.ellipse(x,y,a,b,rot,0,Math.PI*2);fill(c)}
+ function poly(p,c){C.beginPath();p.forEach(([x,y])=>C.lineTo(x,y));C.closePath();fill(c)}
+ function line(p,c,z){C.beginPath();p.forEach(([x,y])=>C.lineTo(x,y));C.lineWidth=z;C.strokeStyle=c;C.stroke()}
+ function local(x,y,s,fn){C.save();C.translate(x,y);C.scale(s,s);fn();C.restore()}
+ function glow(x,y,a,c){let g=C.createRadialGradient(x,y,0,x,y,a);g.addColorStop(0,c);g.addColorStop(1,'transparent');oval(x,y,a,a,g)}
+ function star(x,y,a,c,k=5){poly(Array.from({length:2*k},(_,i)=>[x+Math.sin(i*Math.PI/k)*a*(i%2?.46:1),y-Math.cos(i*Math.PI/k)*a*(i%2?.46:1)]),c)}
+ function planet(x,y,a,light,dark,ring){
+ C.save();C.translate(x,y);C.rotate(-.34);
+ if(ring)for(let i=0;i<16;i++)oval(0,0,a*(1.9-i*.034),a*(.36-i*.008),i%3?'#ffc980':'#d27679');
+ let g=C.createRadialGradient(-a*.4,-a*.6,5,0,0,a*1.1);g.addColorStop(0,light);g.addColorStop(.7,dark);g.addColorStop(1,'#180f42');oval(0,0,a,a,g);
+ C.save();C.clip();for(let i=0;i<22;i++)rect(-a,r(-a,a),a*2,r(2,10),'#ffecc713');C.restore();
+ if(ring)for(let i=0;i<14;i++){C.beginPath();C.ellipse(0,0,a*(1.9-i*.034),a*(.36-i*.008),0,0,Math.PI);C.strokeStyle=['#ffe0a2','#f4965f','#ffca7e','#a34e66'][i%4];C.lineWidth=4;C.stroke()}
+ C.restore()}
+ function tower(x,y,s){local(x,y,s,()=>{
+ rect(-37,-124,74,124,gradient('#f9c48a','#ae6270',-120,0));rect(7,-124,30,124,'#644979');
+ for(let i=0;i<4;i++){rect(-22,-104+i*30,11,20,'#473457');rect(-19,-101+i*30,6,14,'#ffe390');rect(14,-102+i*30,10,19,'#302c50')}
+ rect(-43,-130,86,14,'#5a3d60');poly([[-54,-130],[0,-224],[54,-130]],'#a32646');poly([[-54,-130],[0,-224],[-9,-130]],'#ff664a');
+ rect(-3,-275,6,58,'#482b46');poly([[0,-274],[53,-280],[97,-256],[62,-246],[81,-220],[40,-239],[0,-232]],'#ed3348');star(27,-255,12,'#ffde70',4)
+ })}
+ function temple(x,y,s){local(x,y,s,()=>{
+ for(let i=0;i<6;i++){let a=196-i*24;rect(-a,-i*34-34,2*a,36,'#83623d');rect(-a,-i*34-34,a*1.45,34,'#c8934e');rect(-a-7,-i*34-39,2*a+14,11,'#ffda78');rect(-a-5,-i*34-28,2*a+10,7,'#405132');for(let j=0;j<7;j++)rect(r(-a,a-16),-i*34-23,13,16,'#57442559')}
+ rect(-68,-287,136,82,'#dca054');rect(-83,-296,166,19,'#694d37');rect(-92,-305,184,11,'#ffd978');rect(-29,-270,58,66,'#2b3627');star(0,-242,20,'#ffda55',4);
+ poly([[-32,-202],[32,-202],[85,0],[-85,0]],'#58442a');for(let i=0;i<17;i++)rect(-28-i*3,-201+i*12,56+i*6,7,'#edb75d');
+ for(let i=0;i<28;i++)oval(r(-88,88),r(-311,-298),r(4,17),r(4,11),'#538128')
+ })}
+ function palm(x,y,s){local(x,y,s,()=>{
+ for(let i=0;i<21;i++)oval(Math.sin(i*.1)*30,-i*10,17-i*.36,11,i%2?'#724023':'#965833');
+ for(let j=0;j<10;j++){let a=j*.63;C.save();C.translate(27,-205);C.scale(Math.cos(a),1);C.rotate(Math.sin(a)*.75);
+ for(let i=0;i<16;i++){let v=i*11,u=-50*Math.sin(i/5)+v*.24;line([[v,u],[v+23,u+12+44*Math.sin(i/5)]],j%2?'#0c6241':'#338438',14)}
+ C.restore()} })}
+ function woods(x,y,s){local(x,y,s,()=>{for(let i=0;i<65;i++){let a=r(0,Math.PI*2),d=r(0,100);oval(Math.cos(a)*d,Math.sin(a)*d*.55,22,12,['#094438','#14694a','#338237','#72a83a'][i%4],a)}})}
+ function pine(x,y,s){local(x,y,s,()=>{rect(-5,-88,10,88,'#442e40');for(let i=0;i<4;i++)poly([[-40+i*6,-15-i*23],[0,-95-i*20],[40-i*6,-15-i*23]],['#1b3842','#205054','#347067','#488479'][i])})}
+ function bridge(x,y,s){local(x,y,s,()=>{for(let i=-6;i<=6;i++){let v=-i*i*.88;rect(i*20,v,18,51,'#693934');rect(i*20,v,17,40,'#d78b48');rect(i*20,v,17,6,'#ffd077');if(i%3===0)rect(i*20,v-43,8,90,'#593534')}line(Array.from({length:13},(_,i)=>[(i-6)*20,-40-(i-6)**2*.88]),'#592f32',6)})}
+ if(t===2){
+ rect(0,0,w,h,gradient('#110e39','#172461'));
+ for(let i=0;i<240;i++){let x=r(0,w);glow(x,h*.8-x*.29+r(-120,120),r(40,190),['#a941e51f','#4d72ff29','#eb45ab20'][i%3])}
+ for(let i=0;i<1000;i++)oval(r(0,w),r(0,h),r(.3,2),1.3,'#e1edffa6');
+ for(let i=0;i<45;i++)star(r(0,w),r(0,h),r(3,10),'#fff3cf',4);
+ planet(200,board?240:162,board?60:75,'#86fcff','#2661db',false);
+ planet(770,board?228:250,board?88:171,'#ffe59c','#e36652',true);
+ for(let i=0;i<40;i++){let x=r(0,w),y=h*.76+Math.sin(x*.006)*33+r(-30,30),a=r(4,20);oval(x,y,a,a*.77,'#352951');oval(x-2,y-5,a*.86,a*.58,'#796796');oval(x-4,y-8,a*.32,a*.23,'#494372')}
+ local(board?346:350,board?494:307,board?.7:1.24,()=>{C.rotate(.32);rect(-126,-6,252,12,'#ecddc2');for(let i of [-125,45]){rect(i,-36,80,72,'#78cbff');for(let a=0;a<4;a++)for(let j=0;j<3;j++)rect(i+3+a*19,-33+j*23,16,19,'#283982')}rect(-23,-58,46,116,'#b3ccf0');oval(0,0,40,40,'#fff6d8');oval(0,0,26,26,'#2ecae4');oval(0,0,18,18,'#243b79')});
+ glow(1080,110,110,'#ffb928bf');star(1080,110,51,'#ffe675');
+ }else{
+ rect(0,0,w,h,gradient(t?'#6751a3':'#2ecabb',t?'#ffb565':'#ffe38b',0,h*.53));
+ glow(550,165,310,'#ffdf76');oval(550,165,86,86,'#fff4bf');
+ for(let i=0;i<48;i++)oval(r(0,w),r(60,269),r(15,100),r(4,14),'#fff9c82e');
+ for(let j=0;j<3;j++)for(let x=-80;x<1350;x+=110){let y=r(90,270)+j*63;poly([[x-225,h*.8],[x-42,y+32],[x,y],[x+65,y+95],[x+210,h*.8]],(t?['#92618b','#694e79','#493f63']:['#4ba593','#268575','#136458'])[j]);if(t)poly([[x-42,y+32],[x,y],[x+42,y+62],[x,y+39],[x-27,y+62]],'#ffdfbb99')}
+ let ground=board?198:365;rect(0,ground,w,h,gradient(t?'#8a995c':'#73a948',t?'#244f45':'#0a5344',ground,h));
+ for(let i=0;i<2100;i++)oval(r(0,w),r(ground,h),r(2,11),r(1,4),i%2?'#daef772b':'#05262524');
+ for(let y=ground;y<h;y++){let a=(y-ground)/(h-ground),x=540+Math.sin(a*7)*215,b=20+a*100;rect(x-b-10,y,b*2+20,2,'#d6b66c');rect(x-b,y,b*2,2,t?'#298596':'#0db8ae');rect(x-b+8,y,b*1.4,2,'#7be0cb66');if(rand()<.4)rect(x+r(-b,b*.65),y,22,2,'#eeffeb9c')}
+ bridge(board?567:655,board?438:470,board?1.06:1.3);
+ if(t){let x=board?976:783,y=board?259:375;local(x,y,board?.76:1.18,()=>{tower(0,-55,1);rect(-142,-109,284,109,'#a66862');for(let i=-130;i<137;i+=30)rect(i,-125,19,25,'#ffc386');tower(-110,0,.78);tower(110,0,.78);oval(0,-20,38,53,'#392c44');rect(-38,-24,76,25,'#392c44')});tower(164,board?316:411,.86);tower(924,587,.59)}
+ else{temple(board?945:740,board?279:409,board?.78:1.1);palm(185,board?333:439,board?.88:1.36);palm(1036,550,.81);if(board)temple(306,579,.47)}
+ for(let i=0;i<53;i++){let x=r(0,w),y=r(ground+30,h+40);if(x<115||x>1100||y>h-46||(!t&&y>ground+115&&x<365))t?pine(x,y,r(.48,1.22)):woods(x,y,r(.38,1))}
+ for(let i=0;i<7;i++){let x=r(290,498),y=r(76,186);line([[x-14,y-6],[x,y],[x+12,y-8]],'#20444b',3)}
+ if(!t){for(let i=0;i<12;i++){let x=r(-100,300);line([[x,0],[x+14,60],[x+9,r(80,240)]],'#124235',6)}for(let i=0;i<13;i++)woods(r(-85,240),r(-60,12),.86)}
+ }
+ if(!board)return;
+ rect(0,0,w,h,t===2?'#0d153321':'#05233042');
+ C.lineCap='round';C.lineJoin='round';
+ for(let b=0;b<2;b++){
+ let route=Array.from({length:b?6:25},(_,i)=>pos(i+(b?10:0),b));
+ for(let [c,z] of [['#19222e99',25],['#ffb72b77',18],['#fff1a7',9],['#a45922',3]]){if(z===3)C.setLineDash([6,12]);line(route,c,z);C.setLineDash([])}
+ }
+ for(let n=0;n<=24;n++)for(let b=0;b<=(fork(n)?1:0);b++){
+ let [x,y]=pos(n,b),special=n%8===0,a=special?44:34;
+ if(special)glow(x,y,84,'#ffcf40');
+ oval(x,y+6,a+3,a+3,'#352a22');oval(x,y,a+3,a+3,'#513722');oval(x,y,a,a,gradient('#fff9c1','#c78a35',y-a,y+a));oval(x,y,a-5,a-5,special?'#ffe077':'#fff4d7');
+ C.fillStyle='#192e3c';C.textAlign='center';C.font='900 '+(special?21:30)+'px Segoe UI';C.fillText(n===0?'START':n===24?'META':n,x,y+(special?7:10));
+ if(special&&n){star(x,y-42,20,'#632f18');star(x,y-42,16,'#ffd246')}
+ }
+ if(t===0){local(590,230,.68,()=>{rect(-55,-27,110,65,'#793922');for(let j of [-55,-5,45])rect(j,-31,10,70,'#ffcb50');rect(-56,-6,112,9,'#ffcb50');star(0,0,17,'#fff560');glow(0,0,88,'#ffdb3b88')})}
+}
+
+const themes=['Mapa skarbów','Pole bitwy','Kosmos'],symbols=['bolt','star','heart','crown','gem','moon','sun','leaf'],paints=['#db3447','#2463d7','#008465','#823cbb','#ce5609','#354366','#ad306c','#007c98'];
+const config=['Błyskawice','Gwiazdy','Waleczni','Królowie','Diamenty'].map((name,i)=>({name,i,m:''}));
+let count=3,theme=0,teams=[],turn=0,phase='setup',roll=0,dest=0,branch=0,video='',muted=false,audio,historyIds=[],persistent=true;
+const key='wielka-wyprawa-zadania-v1',active=()=>teams[turn%teams.length],esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+try{historyIds=[...new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>Number.isInteger(i)&&bank[i]))]}catch{persistent=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(historyIds))}catch{persistent=false}}
+function random(n){const data=new Uint32Array(1);do{crypto.getRandomValues(data)}while(data[0]>=4294967296-4294967296%n);return data[0]%n}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=random(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function deal(){
+ if(historyIds.length===200)historyIds=[];
+ let fresh=shuffle(bank.filter(x=>!historyIds.includes(x.id))),cards=[];
+ for(let c of shuffle([0,1,2,3])){let i=fresh.findIndex(x=>x.c===c);if(i>=0)cards.push(...fresh.splice(i,1))}
+ cards.push(...fresh.slice(0,6-cards.length));
+ // Ostatnie zadania cyklu mogą kryć się pod kilkoma kartami.
+ return shuffle(Array.from({length:6},(_,i)=>cards[i%cards.length]))
+}
+function tone(f=450,len=.15,delay=0){
+ if(muted)return;try{audio??=new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain(),now=audio.currentTime+delay;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.14,now);g.gain.exponentialRampToValueAtTime(.0001,now+len);o.connect(g).connect(audio.destination);o.start(now);o.stop(now+len)}catch{}
+}
+function tune(a){a.forEach((f,i)=>tone(f,.45,i*.12))}
+function badge(i){return `<span class="badge" style="--c:${paints[i]}">${icon(symbols[i])}</span>`}
+function pop(content){modal.innerHTML=content;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function closePop(){modal.close();modal.innerHTML=''}
+modal.oncancel=e=>{e.preventDefault();if($('back'))closePop()};
+function toolsBar(){
+ $('tools').innerHTML=`${phase!=='setup'?'<button onclick="leave()">'+icon('home')+' Menu</button>':''}<button onclick="rules()">${icon('help')} Zasady</button><button class="square" aria-label="${muted?'Włącz':'Wycisz'} dźwięk" onclick="mute()">${icon(muted?'mute':'sound')}</button><button class="square" aria-label="Pełny ekran" onclick="full()">${icon('full')}</button>`
+}
+function mute(){muted=!muted;toolsBar();tone();if($('ms'))$('ms').innerHTML=icon(muted?'mute':'sound')}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Włącz pełny ekran klawiszem F11.')}}
+function rules(){pop(`<h2>Jak gramy?</h2><div style="text-align:left"><p>1. Wpisz od 1 do 5 imion w każdym zespole. Przygotuj papier, kredki, flamastry i nożyczki. Ruch wykonujcie w miejscu, z dala od tablicy.</p><p>2. Rzuć kostką. Dotknij świecącego pola lub przeciągnij na nie swój pionek. Możesz też od razu potwierdzić ruch. Obie drogi są równie długie. Nadmiar oczek na mecie przepada.</p><p>3. Odkryj kartę. Nauczyciel uruchamia zegar i ocenia zadanie. Można poprosić klasę o pomoc w odegraniu scenki.</p><p>4. Sukces daje punkt. Przy niepowodzeniu cofasz się z nowego pola o 1 za rzut 1–3 lub o 2 za rzut 4–6.</p><p>Po zaliczeniu zadania na polu 8 lub 16 albo dalej drużyna zdobywa daną nagrodę raz. Wygrywa pierwsza drużyna, która zaliczy zadanie na polu 24. Dalej liczy się pole, potem punkty.</p></div><button id="back" class="green" onclick="closePop()">Rozumiem</button>`)}
+function leave(){if(phase==='moving'||phase==='rolling')return;pop('<h2>Przerwać wyprawę?</h2><p>Wyniki przepadną. Składy drużyn i historia zadań pozostaną.</p><div class="actions"><button id="back" onclick="closePop()">Graj dalej</button><button class="red" onclick="home()">Zakończ grę</button></div>')}
+function home(){
+ closePop();phase='setup';setup.hidden=false;game.hidden=true;game.innerHTML='';toolsBar();
+ setup.innerHTML=`<div class="row"><span class="step">1</span><h2>Wybierz planszę</h2></div>
+ <div class="themes">${themes.map((n,i)=>`<button class="scene" onclick="choose(${i})"><canvas id="art${i}"></canvas><span class="check"></span><span class="heavy">${i===0?'<span class="tag" style="display:block;margin-bottom:3px">Jumanji</span>':''}${n}</span></button>`).join('')}</div>
+ <div class="layout"><div class="panel"><div class="split"><div class="row"><span class="step">2</span><h2>Drużyny</h2></div><div class="row count" id="counts"></div></div>
+ <div class="team tag"><span>Znak</span><span>Nazwa drużyny</span><span>Imiona • od 1 do 5 osób</span></div><div id="rows"></div><p class="hint sub">Dotknij znaczka, żeby go zmienić. Imiona oddziel przecinkami.</p><div class="err" role="alert" id="error"></div></div>
+ <div class="panel"><div class="row"><span class="step">3</span><h2>Nagroda muzyczna</h2></div>
+ <div class="row reward"><span style="color:#d82c39">${icon('video')}</span><b>YouTube</b> <small>• opcjonalnie</small></div>
+ <input id="url" aria-label="Film z YouTube" placeholder="Wklej link lub identyfikator filmu" value="${video}">
+ <p class="hint sub">Przerwa na piosenkę przy polach 8 i 16.</p>
+ <div class="fresh"><div class="split"><b id="remain"></b><button class="plain" onclick="resetAsk()">${icon('reset')} Wyczyść historię</button></div><div class="progress"><div id="bar"></div></div><small id="memory"></small></div>
+ <button class="green play" onclick="startGame()">Rozpocznij grę ${icon('arrow')}</button></div></div>`;
+ themes.forEach((_,i)=>paint($('art'+i),i));choose(theme);renderTeams();counter();window.scrollTo(0,0)
+}
+function counter(){$('remain').textContent=(200-historyIds.length)+' / 200 nowych zadań';$('bar').style.width=(200-historyIds.length)/2+'%';$('memory').textContent=!persistent?'Historia działa tylko do zamknięcia tej strony.':historyIds.length===200?'Przy kolejnym losowaniu rozpocznie się nowy cykl.':''}
+function resetAsk(){pop('<h2>Wyczyścić historię zadań?</h2><p>Wszystkie 200 zadań znów trafi do losowania.</p><div class="actions"><button id="back" onclick="closePop()">Anuluj</button><button class="green" onclick="historyIds=[];save();counter();closePop()">Wyczyść historię</button></div>')}
+function choose(i){theme=i;document.querySelectorAll('.scene').forEach((el,j)=>{el.classList.toggle('selected',j===i);el.setAttribute('aria-pressed',j===i);el.querySelector('.check').innerHTML=i===j?icon('check'):''})}
+function renderTeams(){
+ $('counts').innerHTML=[2,3,4,5].map(n=>`<button aria-label="Liczba drużyn ${n}" class="${n===count?'green':''}" onclick="count=${n};renderTeams()">${n}</button>`).join('');
+ $('rows').innerHTML=config.slice(0,count).map((t,j)=>`<div class="team"><button class="plain square" aria-label="Zmień znak drużyny ${j+1}" onclick="picker(${j})">${badge(t.i)}</button><input maxlength="20" aria-label="Nazwa drużyny ${j+1}" value="${esc(t.name)}" oninput="config[${j}].name=this.value"><input aria-label="Imiona w drużynie ${j+1}" maxlength="100" value="${esc(t.m)}" placeholder="${['np. Ola, Kuba, Ada','np. Iga, Jan, Filip','np. Maja, Leon, Tymek','np. Ewa, Staś','np. Emil'][j]}" oninput="config[${j}].m=this.value"></div>`).join('');$('error').textContent=''
+}
+function picker(j){pop(`<h2>Wybierz znak drużyny</h2><div class="actions">${symbols.map((s,i)=>`<button aria-label="Znak ${i+1}" onclick="swap(${j},${i})">${badge(i)}</button>`).join('')}</div><p>Jeśli znak jest zajęty, drużyny zamienią się znakami.</p><button id="back" onclick="closePop()">Wróć</button>`)}
+function swap(j,i){let other=config.find(x=>x.i===i);if(other)other.i=config[j].i;config[j].i=i;renderTeams();closePop()}
+function parseVideo(str){
+ let id=str;try{let u=new URL(/^https?:\/\//i.test(str)?str:'https://'+str),host=u.hostname.replace(/^(www|m|music)\./,'');if(host==='youtu.be')id=u.pathname.slice(1).split('/')[0];if(['youtube.com','youtube-nocookie.com'].includes(host))id=u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1]}catch{}
+ return /^[a-zA-Z0-9_-]{11}$/.test(id||'')?id:''
+}
+function startGame(){
+ const err=s=>{$('error').textContent=s;$('error').scrollIntoView({block:'nearest'})};
+ teams=config.slice(0,count).map(t=>({...t,name:t.name.trim(),members:t.m.split(/[,;]+/).map(x=>x.trim()).filter(Boolean),p:0,b:0,points:0,tries:0,rewards:[]}));
+ for(let [i,t] of teams.entries()){
+ if(!t.name)return err('Wpisz nazwę drużyny nr '+(i+1)+'.');
+ if(!t.members.length||t.members.length>5)return err(t.name+' – wpisz od 1 do 5 imion.');
+ if(teams.some(o=>o!==t&&o.name.toLowerCase()===t.name.toLowerCase()))return err('Nadaj drużynom różne nazwy.')}
+ let str=$('url').value.trim();video=parseVideo(str);if(str&&!video)return err('Sprawdź link do YouTube lub wpisz 11 znaków identyfikatora filmu.');
+ turn=0;phase='roll';roll=0;setup.hidden=true;game.hidden=false;toolsBar();tune([392,523,659]);
+ game.innerHTML=`<div class="arena"><div class="map" id="map"><canvas id="terrain"></canvas><div class="layer" id="spots"></div><div class="layer" id="pawns" style="pointer-events:none"></div></div><div class="panel side" id="side"></div></div><div class="queue" id="queue"></div>`;
+ paint($('terrain'),theme,true);
+ for(let i=0;i<24;i++)$('map').insertAdjacentHTML('beforeend',`<i class="spark" style="left:${random(99)}%;top:${random(96)+3}%;animation-delay:-${random(40)/10}s"></i>`);
+ teams.forEach((t,i)=>{let p=document.createElement('button');p.id='pawn'+i;p.className='badge pawn';p.style.setProperty('--c',paints[t.i]);p.innerHTML=icon(symbols[t.i]);p.setAttribute('aria-label',t.name);p.onpointerdown=e=>drag(e,t,p);$('pawns').append(p)});
+ render();window.scrollTo(0,0)
+}
+const faces=[[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
+const angles=[[0,0],[0,90],[90,0],[-90,0],[0,-90],[0,180]];
+function dieHtml(){return '<div class="die" id="die">'+faces.map((dots,i)=>`<div class="face" style="transform:rotateY(${angles[i][1]}deg) rotateX(${angles[i][0]}deg) translateZ(42px)">${dots.map(k=>`<i class="dot" style="grid-area:${Math.ceil(k/3)}/${(k-1)%3+1}"></i>`).join('')}</div>`).join('')+'</div>'}
+function place(el,[x,y]){el.style.left=x/12+'%';el.style.top=y/7.5+'%'}
+function updatePawns(){
+ teams.forEach((t,i)=>{
+ let p=$('pawn'+i),a=t===active(),group=teams.filter(o=>o.p===t.p&&(!fork(t.p)||o.b===t.b)),[x,y]=pos(t.p,t.b);
+ if(group.length>1){let j=group.indexOf(t);x+=((j%3)-(Math.min(group.length,3)-1)/2)*39;y+=j<3?-12:32}
+ place(p,[x,y]);p.classList.toggle('active',a);p.style.zIndex=a?10:1+i;p.tabIndex=-1
+ })
+}
+function render(){
+ let t=active(),moving=phase==='move';updatePawns();
+ $('queue').innerHTML=teams.map(o=>`<div class="row slot ${o===t?'active':''}">${badge(o.i)}<div><b>${esc(o.name)}</b><small>Pole ${o.p} · ${o.points} pkt</small></div></div>`).join('');
+ $('side').innerHTML=`<div><div class="tag">Runda ${1+Math.floor(turn/count)} · Teraz gra</div><div class="actions" style="margin:10px 0">${badge(t.i)}<h2>${esc(t.name)}</h2></div><div class="sub">${esc(t.members.join(', '))}</div></div>
+ ${dieHtml()}<div aria-live="polite" id="info"><h2>${moving?'Rzut '+roll+' · Cel '+dest:'Rzuć kostką!'}</h2><p class="sub hint">${moving?'Z pola '+t.p+' na pole '+dest+'. Przeciągnij pionek lub potwierdź ruch.':'Po rzucie zobaczysz, dokąd ruszyć.'}</p></div>
+ ${moving&&fork(dest)?'<div class="row"><button id="up" onclick="selectPath(0)">Górą</button><button id="down" onclick="selectPath(1)">Dołem</button></div>':''}
+ <button class="gold play" id="go" onclick="${moving?'confirmMove()':'throwDie()'}">${moving?'Potwierdź ruch':'Rzuć kostką'} ${icon('arrow')}</button>
+ <small>${themes[theme]} · Pole ${t.p} z 24</small>`;
+ $('spots').innerHTML='';if(moving){orient(roll,0);selectPath(branch)}
+}
+function orient(n,loops){let [x,y]=angles[n-1];$('die').style.transform=`rotateX(${loops*360-x}deg) rotateY(${loops*360-y}deg)`}
+function throwDie(){
+ if(phase!=='roll')return;phase='rolling';roll=random(6)+1;dest=Math.min(24,active().p+roll);branch=fork(active().p)?active().b:0;
+ $('go').disabled=true;$('info').innerHTML='<h2>Kostka w ruchu!</h2>';orient(roll,3);for(let i=0;i<8;i++)tone(200+i*38,.09,i*.12);
+ setTimeout(()=>{phase='move';render();tone(740)},1150)
+}
+function selectPath(b){
+ if(phase!=='move')return;
+ branch=fork(dest)?b:0;$('spots').innerHTML='';
+ for(let k=0;k<=(fork(dest)?1:0);k++){
+ let el=document.createElement('button');el.className='spot target';el.setAttribute('aria-label','Pole '+dest+(k?' dołem':' górą'));place(el,pos(dest,k));el.onclick=()=>{selectPath(k);preview()};$('spots').append(el);
+ if(fork(dest))$(k?'down':'up').className=k===branch?'green':''
+ }
+ updatePawns()
+}
+function preview(){place($('pawn'+turn%count),pos(dest,branch));tone(620)}
+function drag(e,t,p){
+ if(phase!=='move'||t!==active()||!e.isPrimary)return;
+ p.setPointerCapture(e.pointerId);p.style.transition='none';
+ let box=$('map').getBoundingClientRect(),coords=e=>[(e.clientX-box.left)*1200/box.width,(e.clientY-box.top)*750/box.height];
+ p.onpointermove=ev=>{let [x,y]=coords(ev);place(p,[Math.min(1170,Math.max(30,x)),Math.min(720,Math.max(30,y))])};
+ p.onpointercancel=p.onpointerup=ev=>{
+ p.onpointermove=p.onpointerup=p.onpointercancel=null;p.style.transition='';
+ if(phase!=='move'||ev.type==='pointercancel'){updatePawns();return}
+ let [x,y]=coords(ev);for(let b=0;b<=(fork(dest)?1:0);b++){let [u,v]=pos(dest,b);if(Math.hypot(x-u,y-v)<66){selectPath(b);preview();return}}
+ updatePawns();$('info').innerHTML='<h2>Cel to pole '+dest+'</h2><p>Rzut '+roll+'. Wybierz świecące pole.</p>';tone(175)
+ }
+}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function walk(goal,b){
+ let t=active();while(t.p!==goal){t.p+=Math.sign(goal-t.p);t.b=b;updatePawns();tone(310+t.p*13);await wait(230)}
+}
+async function confirmMove(){
+ if(phase!=='move')return;phase='moving';$('go').disabled=true;$('spots').innerHTML='';updatePawns();await wait(210);await walk(Math.min(24,active().p+roll),branch);render();$('side').innerHTML='<h2>Ruch zakończony</h2><p>Wybierz kartę zadania.</p>';pick()
+}
+
+let hand,task,interval,deadline,left,running=false;
+function pick(){
+ phase='pick';hand=deal();
+ pop(`<div class="tag">${esc(active().name)} · Pole ${active().p}</div><h2>Wybierz kartę!</h2><div class="deck">${hand.map((x,i)=>`<button class="card" style="--cat:${colors[x.c]}" aria-label="Karta ${i+1}" onclick="reveal(${i},this)"><span>${compass}</span><span>${categories[x.c]}</span></button>`).join('')}</div><small>Wiedza · Ruch · TUS · Plastyka</small>`)
+}
+async function reveal(i,el){
+ if(phase!=='pick')return;phase='flip';task=hand[i];el.classList.add('flip');tone(490);historyIds.push(task.id);save();
+ await wait(850);phase='task';left=task.s*1000;running=false;
+ pop(`<div class="split"><span class="pill" style="background:${colors[task.c]}">${categories[task.c]}</span><b>${esc(active().name)}</b><button id="ms" class="square" aria-label="Przełącz dźwięk" onclick="mute()">${icon(muted?'mute':'sound')}</button></div>
+ <p class="prompt">${task.q}</p>
+ ${task.a?`<details><summary style="cursor:pointer;padding:12px">Odpowiedź dla nauczyciela</summary><b>${task.a}</b></details>`:''}
+ <div class="timer" id="time"></div><div class="progress"><div id="clockbar"></div></div>
+ <div class="actions"><button class="gold" id="timerBtn" onclick="toggleClock()">Start</button><button onclick="resetClock()">${icon('reset')} Od nowa</button><button onclick="addTime()">+15 s</button></div>
+ <div class="actions out"><button class="red" onclick="result(false)">Niezaliczone</button><button class="green" onclick="result(true)">${icon('check')} Zaliczone</button></div>`);displayClock()
+}
+function displayClock(){
+ let n=Math.max(0,Math.ceil(left/1000));$('time').textContent=n?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'Czas minął!';
+ $('time').style.color=n<=10?'#bc2439':'';$('clockbar').style.width=Math.min(100,left/task.s/10)+'%';$('timerBtn').textContent=running?'Pauza':left===task.s*1000||!left?'Start':'Wznów'
+}
+function stopClock(){clearInterval(interval);running=false}
+function toggleClock(){
+ if(running){left=Math.max(0,deadline-performance.now());stopClock()}else{
+ if(!left)left=task.s*1000;deadline=performance.now()+left;running=true;tone(600);
+ interval=setInterval(()=>{let prev=Math.ceil(left/1000);left=Math.max(0,deadline-performance.now());if(!left){stopClock();tune([660,523,440])}else if(prev<=6&&Math.ceil(left/1000)<prev)tone(800,.08);displayClock()},100)
+ }displayClock()
+}
+function resetClock(){stopClock();left=task.s*1000;displayClock()}
+function addTime(){left+=15000;if(running)deadline+=15000;displayClock()}
+async function result(ok){
+ if(phase!=='task')return;stopClock();phase='moving';let t=active();t.tries++;closePop();
+ if(!ok){
+ let loss=roll<=3?1:2,from=t.p,goal=Math.max(0,from-loss);
+ $('side').innerHTML=`<h2>Niezaliczone</h2><div class="timer">−${loss}</div><b>Pole ${from} → ${goal}</b>`;
+ tune([392,294]);await walk(goal,t.b);render();
+ pop(`<h2>Wracamy o ${loss} ${loss===1?'pole':'pola'}</h2><p>${esc(t.name)} · Rzut ${roll}</p><div class="timer">${from} → ${goal}</div><p>Spróbujcie ponownie w następnej rundzie!</p><button class="green" onclick="nextTurn()">Następna drużyna ${icon('arrow')}</button>`);phase='summary';return
+ }
+ t.points++;render();tune([523,659,784]);if(t.p===24){finish();return}
+ let checkpoint=[8,16].find(n=>t.p>=n&&!t.rewards.includes(n));phase='summary';
+ if(checkpoint){t.rewards.push(checkpoint);reward(checkpoint)}
+ else pop(`<h2>Świetna robota! +1 pkt</h2><p>${esc(t.name)} · Pole ${t.p} · Razem ${t.points} pkt</p><button class="green" onclick="nextTurn()">Następna drużyna ${icon('arrow')}</button>`)
+}
+function reward(n){
+ pop(`<h2>Przystanek ${n} zdobyty!</h2><p>${esc(active().name)} · +1 pkt · Czas na muzykę!</p>
+ ${video?`<div id="movie"><button class="gold" onclick="embed()">${icon('video')} Włącz odtwarzacz</button></div><p class="sub">Jeśli film się nie odtwarza, otwórz go w nowej karcie.</p><a href="https://www.youtube.com/watch?v=${video}" target="_blank" rel="noopener noreferrer">Otwórz w YouTube ↗</a>`:'<p>Wybierzcie piosenkę i zaśpiewajcie razem refren albo wystukajcie jego rytm!</p>'}
+ <div class="actions"><button class="green" onclick="nextTurn()">Gramy dalej ${icon('arrow')}</button></div>`)
+}
+function embed(){$('movie').innerHTML=`<iframe title="Piosenka w nagrodę" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube-nocookie.com/embed/${video}?autoplay=1"></iframe>`}
+function nextTurn(){if(phase!=='summary')return;closePop();turn++;phase='roll';roll=0;render()}
+function finish(){
+ phase='end';let sorted=[...teams].sort((a,b)=>b.p-a.p||b.points-a.points);
+ pop(`<div class="tag">Wielki finał • Runda ${1+Math.floor(turn/count)}</div><h2>Brawo, ${esc(sorted[0].name)}!</h2>
+ <p>${esc(sorted[0].members.join(', '))}</p>
+ <div class="podium">${[1,0,2].filter(i=>sorted[i]).map(i=>`<div>${badge(sorted[i].i)}<h3>${esc(sorted[i].name)}</h3><strong style="height:${94-24*i}px;background:${['#ffcc42','#b7ccda','#e39969'][i]}">${i+1}</strong></div>`).join('')}</div>
+ <table><thead><tr><th>Drużyna</th><th>Pole</th><th>Punkty</th><th>Próby</th><th>Nagrody</th></tr></thead><tbody>${sorted.map(t=>`<tr><td>${esc(t.name)}</td><td>${t.p}</td><td>${t.points}</td><td>${t.tries}</td><td>${t.rewards.length}</td></tr>`).join('')}</tbody></table>
+ <div class="actions"><button onclick="home()">Zmień ustawienia</button><button class="green" onclick="closePop();startGame()">Rewanż ${icon('reset')}</button></div><canvas id="conf"></canvas>`);
+ tune([392,523,659,784,659,784,1047]);confetti()
+}
+function confetti(){
+ let el=$('conf'),ctx=el.getContext('2d'),w=el.width=innerWidth,h=el.height=innerHeight,start=performance.now();
+ let pieces=Array.from({length:200},()=>[random(w),-random(h),random(5)+3,paints[random(8)],random(50)]);
+ function frame(now){if(!el.isConnected)return;ctx.clearRect(0,0,w,h);let s=(now-start)/16;
+ for(let [x,y,v,c,a] of pieces){ctx.save();ctx.translate(x+34*Math.sin(a+s/23),y+v*s);ctx.rotate(a+s/11);ctx.fillStyle=c;ctx.fillRect(-6,-4,12,8*Math.cos(a+s/12));ctx.restore()}
+ if(s<2*h/3+10)requestAnimationFrame(frame)}requestAnimationFrame(frame)
+}
+home();
+</script></body></html>
